@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local runtime data and generated models/datasets
+board_app/runtime/
+board_app/dataset/
+board_app/runs/
+board_app/models/*.onnx
+board_app/models/*.pt
+board_app/models/*.pth
+*.jsonl
+
+# Vivado generated directories and artifacts
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+.Xil/
+*.jou
+*.log
+*.str
+*.dcp
+*.bit
+*.ltx
+*.pb
+*.rpx
+*.wdb
+*.wdf
+
+# Local and editor files
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
