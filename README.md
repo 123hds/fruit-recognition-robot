@@ -80,10 +80,6 @@ flowchart LR
    同时可写入 JSONL 日志。
 
 ### 板端快速开始
-```
-
-```
-
 
 部署目标为 Ubuntu 20.04 arm64、有 USB Host 的 Zynq Linux 系统。把
 `board_app/` 中的内容复制到 SD 卡 FAT 分区根目录并命名为
