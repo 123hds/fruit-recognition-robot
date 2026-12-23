@@ -1,0 +1,23 @@
+[Unit]
+Description=Guobao fruit recognition, toggled by PS_KEY/SW3
+After=local-fs.target sound.target
+Requires=local-fs.target
+ConditionPathExists=/dev/mmcblk0p1
+
+[Service]
+Type=simple
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStartPre=/bin/mkdir -p /mnt/guobao_boot /var/log/guobao
+ExecStartPre=/bin/sh -c 'if ! /bin/mountpoint -q /mnt/guobao_boot; then src=$$(findmnt -n -o TARGET /dev/mmcblk0p1 2>/dev/null | head -n1); if [ -n "$$src" ]; then /bin/mount --bind "$$src" /mnt/guobao_boot; else /bin/mount -t vfat /dev/mmcblk0p1 /mnt/guobao_boot; fi; fi'
+WorkingDirectory=/mnt/guobao_boot/guobao_eyes_hh_hd_v1
+ExecStart=/usr/bin/python3 /mnt/guobao_boot/guobao_eyes_hh_hd_v1/tools/start_on_ps_key.py --source 0 --backend heuristic
+Restart=always
+RestartSec=2
+KillSignal=SIGTERM
+TimeoutStopSec=12
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

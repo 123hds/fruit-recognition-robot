@@ -1,0 +1,25 @@
+[Unit]
+Description=Guobao fruit eyes from SD FAT partition
+After=local-fs.target sound.target
+Requires=local-fs.target
+ConditionPathExists=/dev/mmcblk0p1
+
+[Service]
+Type=simple
+# 代码放在 FAT 分区。PYTHONDONTWRITEBYTECODE 防止在 FAT 上写 __pycache__。
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStartPre=/bin/mkdir -p /mnt/guobao_boot /var/log/guobao
+ExecStartPre=/bin/sh -c 'if ! /bin/mountpoint -q /mnt/guobao_boot; then src=$$(findmnt -n -o TARGET /dev/mmcblk0p1 2>/dev/null | head -n1); if [ -n "$$src" ]; then /bin/mount --bind "$$src" /mnt/guobao_boot; else /bin/mount -t vfat /dev/mmcblk0p1 /mnt/guobao_boot; fi; fi'
+WorkingDirectory=@APP_DIR@
+# FAT 根目录没有 guobao_enable 时保持 PSUART 控制台可用。
+ExecStart=/bin/sh -c 'if [ ! -f /mnt/guobao_boot/guobao_enable ]; then echo "guobao-eyes: disabled (no guobao_enable file)"; exit 0; fi; exec /usr/bin/python3 -m guobao_eyes.app --config @APP_DIR@/config.json --source 0'
+ExecStopPost=/bin/sh -c '/bin/mountpoint -q /mnt/guobao_boot && /bin/umount /mnt/guobao_boot || true'
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

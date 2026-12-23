@@ -1,0 +1,17 @@
+[Unit]
+Description=Guobao fruit eyes (HH-HD-V1 USB camera)
+After=multi-user.target sound.target
+
+[Service]
+Type=simple
+WorkingDirectory=@APP_DIR@
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m guobao_eyes.app --config @APP_DIR@/config.json --source 0
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
