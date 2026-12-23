@@ -1,0 +1,8 @@
+# 板端视觉运行时（Ubuntu 20.04 arm64）
+numpy>=1.21,<2.0
+opencv-python-headless>=4.5,<5
+onnxruntime>=1.13,<2
+
+# pyserial 为可选项；板端没有它时，uplink.py 自动使用 Linux termios 标准库。
+# pyserial>=3.5
+

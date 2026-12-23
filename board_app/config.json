@@ -1,0 +1,53 @@
+{
+  "camera": {
+    "source": "0",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "fourcc": "MJPG",
+    "reconnect_s": 2.0
+  },
+  "detector": {
+    "backend": "auto",
+    "model_path": "models/fruit_yolov8n.onnx",
+    "input_size": 640,
+    "confidence": 0.60,
+    "suspect_confidence": 0.35,
+    "nms_iou": 0.45,
+    "min_box_ratio": 0.01,
+    "class_names": [
+      "apple",
+      "banana",
+      "grape",
+      "orange",
+      "pineapple",
+      "watermelon"
+    ]
+  },
+  "tracking": {
+    "iou_threshold": 0.30,
+    "max_age_s": 2.0,
+    "confirm_hits": 2,
+    "dedup_window_s": 4.0,
+    "announce_once_per_track": true,
+    "global_report_interval_s": 1.5
+  },
+  "announcer": {
+    "enabled": true,
+    "engine": "auto",
+    "audio_device": "auto",
+    "espeak_voice": "cmn",
+    "repeat_seconds": 0.0
+  },
+  "protocol": {
+    "format": "text",
+    "port": "/dev/ttyPS0",
+    "baud": 115200,
+    "append_jsonl": "/var/log/guobao/events.jsonl"
+  },
+  "runtime": {
+    "inference_stride": 2,
+    "save_debug_dir": "",
+    "debug_every_n": 30
+  }
+}

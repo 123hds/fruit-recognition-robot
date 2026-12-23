@@ -1,0 +1,49 @@
+果宝机器人：直接启动命令
+========================================
+
+最简单的方法：先输入短命令进入目录，再输入短命令启动。
+不要使用 Shift+Insert；普通串口助手可能把它当成 Insert 键，插入
+ESC[2~ 乱码。
+
+第一条（手动输入或粘贴到串口助手的“发送文本框”）：
+
+cd /mnt/guobao_boot/guobao_eyes_hh_hd_v1
+
+第二条：
+
+sh start.sh
+
+新版本中包含 start.sh。在旧版本中若还没有该文件，可以分两次输入
+下面两条短命令：
+
+cd /mnt/guobao_boot/guobao_eyes_hh_hd_v1
+
+python3 -m guobao_eyes.app --source 0 --backend heuristic --port none
+
+也可以把下面这一行粘贴到串口助手的发送文本框，再点击“发送”：
+
+cd /mnt/guobao_boot/guobao_eyes_hh_hd_v1 && sudo python3 -m guobao_eyes.app --source 0 --backend heuristic --port none
+
+如果 /dev/video0 不能采集，再试下面两行中的一行：
+
+cd /mnt/guobao_boot/guobao_eyes_hh_hd_v1 && sudo python3 -m guobao_eyes.app --source 1 --backend heuristic --port none
+
+cd /mnt/guobao_boot/guobao_eyes_hh_hd_v1 && sudo python3 -m guobao_eyes.app --source 2 --backend heuristic --port none
+
+如何复制到 PSUART：
+
+- PuTTY：复制上面的命令行，在终端里点鼠标右键即可粘贴；
+- MobaXterm：使用 Shift+Insert，或 Ctrl+Shift+V；
+- 串口助手：把命令粘贴进发送文本框，再点发送；
+- 一定要复制完整的一整行，行末不需要加反斜杠。
+
+启动后，终端出现 GUOBAO_FRUIT 就是识别与上报程序在工作。
+按 Ctrl+C，或关闭开发板电源即可停止。
+
+USB 声卡自检：
+
+cat /proc/asound/cards
+python3 tools/test_audio.py
+
+程序会自动选择名称含 USB-Audio 的声卡，一般不需要手写 card 编号。
+
