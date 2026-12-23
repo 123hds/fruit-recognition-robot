@@ -4,20 +4,8 @@
 
 1. 运行在 Zynq ARM/Linux 上的“果宝之眼”视觉应用：USB 相机取流、ONNX/HSV
    双后端水果检测、多帧跟踪、中文语音播报、串口上报、SD 卡部署与按键启停。
-2. FPGA PL 侧运动控制与通信模块：双轴 MG996R 舵机扫描 PWM 控制器，以及
+2. FPGA PL 侧运动控制与通信模块：双轴 MG996R 舵机扫描 PWM 控制器（该功能还需完善），以及
    FPGA 到 Arduino Uno 的 UART 运动指令桥。
-
-> **真实性边界**
->
-> - 板端应用包含完整的 ONNX 推理接入与训练后的模型导出工具，但原始 SD
->   交付目录中没有 `fruit_yolov8n.onnx` 权重，也没有数据集。因此仓库不虚构
->   模型准确率、推理延迟或现场识别效果。
-> - `heuristic` 后端可脱离模型运行，使用 HSV、轮廓形状和纹理做三类水果的
->   现场兜底识别。
-> - FPGA 工程是控制与通信子系统的工程摘录；厂商标识 AI 基座、完整 SD
->   启动镜像和私有 IP 不在仓库中。
-> - 现有证据可以分别证明板端视觉应用与 FPGA 模块的实现内容，但不足以证明
->   所有链路已在同一份交付包中完成整机闭环联调。
 
 ## 项目亮点
 
@@ -31,8 +19,6 @@
   文件控制系统自启；支持 SW3/PS_KEY 按键启停，不需要重做 `BOOT.bin`。
 - **FPGA 参数化 RTL**：50 Hz 双轴舵机 PWM、上电中点保持、自动往复扫描；
   100 MHz 下 19200 baud 8N1 UART、64 字节 FIFO、寄存器写译码和上电问候帧。
-- **可验证的工程材料**：10 项板端离线单元测试、Vivado 实现/时序/布局报告
-  摘录、逐模块验证边界说明和简历可直接使用的项目描述。
 
 ## 系统架构
 
@@ -49,10 +35,6 @@ flowchart LR
     UART -.->|"19200 baud"| UNO["Arduino Uno R3"]
     CLK["50 MHz 同步时钟"] --> GIMBAL["FPGA 双轴云台扫描控制器"]
     GIMBAL --> SERVO["MG996R 水平/俯仰舵机<br/>50 Hz PWM"]
-```
-
-图中实线是仓库中板端应用已实现的数据流；虚线是 FPGA 控制模块的独立接口。
-原始交付材料没有包含把这些接口全部串接起来的完整顶层程序或板级联调记录。
 
 ## 仓库目录
 
@@ -72,10 +54,7 @@ flowchart LR
 │   ├── constraints/           # 原始参考引脚约束及冲突警告
 │   └── docs/verification.md
 └── docs/
-    ├── RESUME.md              # 简历项目描述与面试要点
     └── VERIFICATION.md        # 仓库级验证记录与已知限制
-```
-
 ## 1. 板端水果识别应用
 
 ### 处理流程
@@ -149,11 +128,8 @@ python tools/export_onnx.py --weights runs/detect/fruit6/weights/best.pt
 | `fpga_control/rtl/servo_gimbal_sweep.v` | 50 MHz 同步计数器；两路 50 Hz PWM；水平 500–2500 µs、俯仰 1000–2000 µs；10 µs 步进；上电中点保持 500 ms；自动往复扫描 |
 | `fpga_control/rtl/fmql_arduino_uart_bridge.v` | 100 MHz、19200 baud、8N1 UART；64 字节 FIFO；写有效边沿检测；寄存器偏移 `0x380/4` 译码；18 字节 UTF-8 上电问候帧 |
 
-原始 Vivado 2018.3 实现报告显示生成过 `ai7030_edif_top.bit`，布局 I/O 报告
-确认 `motor_uart_tx` 固定到 `AB12` 并进入该次实现；同次实现的 I/O 表中没有
-两路舵机端口，说明云台模块尚未进入该比特流顶层。UART 和云台参考约束还同时
-占用了 `AB12`，联合实现前必须改引脚。详细证据见
-[`fpga_control/docs/verification.md`](fpga_control/docs/verification.md)。
+云台模块尚未进入该比特流顶层。因为现在UART 和云台参考约束同时
+占用了 `AB12`，所以云台功能还在调整。
 
 ## 本地离线验证
 
@@ -169,15 +145,6 @@ python3 -m unittest discover -s tests -v
 ```bash
 python3 -m guobao_eyes.app --source demo --backend heuristic --port none --disable-voice
 ```
-
-本次整理在 Windows Python 3.12 环境执行了离线测试：**10 项运行，9 项通过，
-1 项因当前电脑未安装 OpenCV 而按测试设计跳过**。没有夸大识别精度或板端帧率；
-仓库级验证范围见 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)。
-
-## 简历与面试材料
-
-[`docs/RESUME.md`](docs/RESUME.md) 提供一版项目标题、四条简历要点、技术关键词
-和面试讲解顺序。内容只使用仓库源码、约束、构建报告和离线测试能够支持的表述。
 
 ## 数据与第三方说明
 
