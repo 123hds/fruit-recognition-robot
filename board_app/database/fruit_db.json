@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "name": "lightly-ai/dataset_fruits_detection",
+      "url": "https://github.com/lightly-ai/dataset_fruits_detection",
+      "license": "CC0-1.0",
+      "classes": ["Apple", "Banana", "Grape", "Orange", "Pineapple", "Watermelon"]
+    },
+    {
+      "name": "Kaggle Fruit Detection",
+      "url": "https://www.kaggle.com/datasets/lakshaytyagi01/fruit-detection/data",
+      "purpose": "公开数据集上游来源"
+    }
+  ],
+  "targets": ["pineapple", "green_apple", "orange"],
+  "fruits": {
+    "pineapple": {
+      "display_name": "菠萝",
+      "voice_text": "检测到菠萝",
+      "voice_file": "assets/voices/detected_pineapple.wav",
+      "aliases": ["pineapple", "ananas", "ananas comosus"],
+      "model_classes": ["pineapple"],
+      "legacy_class": 6,
+      "visual": {
+        "body_color": "金黄至黄褐",
+        "crown": "顶部有绿色冠叶",
+        "texture": "菱形果眼、纹理强",
+        "shape": "椭圆或长圆形"
+      },
+      "harvest_hint": "果皮金黄、香气明显、冠叶仍青绿时通常适合采收"
+    },
+    "green_apple": {
+      "display_name": "青苹果",
+      "voice_text": "检测到青苹果",
+      "voice_file": "assets/voices/detected_green_apple.wav",
+      "aliases": ["green apple", "granny smith", "malus domestica"],
+      "model_classes": ["apple"],
+      "legacy_class": 1,
+      "visual": {
+        "body_color": "青绿、黄绿",
+        "shape": "近圆形",
+        "surface": "通常较光滑",
+        "stem": "可有细果梗"
+      },
+      "harvest_hint": "演示系统中以青绿着色、轮廓完整和尺寸适中作为成熟提示"
+    },
+    "orange": {
+      "display_name": "橙子",
+      "voice_text": "检测到橙子",
+      "voice_file": "assets/voices/detected_orange.wav",
+      "aliases": ["orange", "sweet orange", "citrus sinensis"],
+      "model_classes": ["orange"],
+      "legacy_class": 2,
+      "visual": {
+        "body_color": "橙色、橙黄",
+        "shape": "近圆形",
+        "surface": "有细密油胞纹理",
+        "size": "通常比乒乓球大"
+      },
+      "harvest_hint": "果皮橙色均匀、果形饱满时给出可摘提示"
+    },
+    "apple": {
+      "display_name": "苹果",
+      "voice_text": "检测到苹果",
+      "voice_file": "",
+      "aliases": ["apple", "malus domestica"],
+      "model_classes": ["apple"],
+      "legacy_class": 1,
+      "visual": {
+        "body_color": "红、黄、青绿均可",
+        "shape": "近圆形"
+      },
+      "harvest_hint": "按品种与现场成熟标准判断"
+    },
+    "banana": {
+      "display_name": "香蕉",
+      "voice_text": "检测到香蕉",
+      "voice_file": "",
+      "aliases": ["banana", "musa"],
+      "model_classes": ["banana"],
+      "legacy_class": 6,
+      "visual": {
+        "body_color": "黄、黄绿",
+        "shape": "弯月形"
+      },
+      "harvest_hint": "黄熟度与果柄状态由现场标准决定"
+    },
+    "grape": {
+      "display_name": "葡萄",
+      "voice_text": "检测到葡萄",
+      "voice_file": "",
+      "aliases": ["grape", "vitis"],
+      "model_classes": ["grape"],
+      "legacy_class": 5,
+      "visual": {
+        "body_color": "紫、红、绿",
+        "shape": "成串小圆果"
+      },
+      "harvest_hint": "按果穗着色和糖度标准判断"
+    },
+    "watermelon": {
+      "display_name": "西瓜",
+      "voice_text": "检测到西瓜",
+      "voice_file": "",
+      "aliases": ["watermelon", "citrullus lanatus"],
+      "model_classes": ["watermelon"],
+      "legacy_class": 6,
+      "visual": {
+        "body_color": "深绿条纹",
+        "shape": "大型椭圆"
+      },
+      "harvest_hint": "按果柄、卷须及敲击声等现场标准判断"
+    }
+  }
+}
