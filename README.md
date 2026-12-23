@@ -35,6 +35,8 @@ flowchart LR
     UART -.->|"19200 baud"| UNO["Arduino Uno R3"]
     CLK["50 MHz 同步时钟"] --> GIMBAL["FPGA 双轴云台扫描控制器"]
     GIMBAL --> SERVO["MG996R 水平/俯仰舵机<br/>50 Hz PWM"]
+```
+    
 
 ## 仓库目录
 
@@ -55,6 +57,8 @@ flowchart LR
 │   └── docs/verification.md
 └── docs/
     └── VERIFICATION.md        # 仓库级验证记录与已知限制
+```
+    
 ## 1. 板端水果识别应用
 
 ### 处理流程
@@ -76,6 +80,10 @@ flowchart LR
    同时可写入 JSONL 日志。
 
 ### 板端快速开始
+```
+
+```
+
 
 部署目标为 Ubuntu 20.04 arm64、有 USB Host 的 Zynq Linux 系统。把
 `board_app/` 中的内容复制到 SD 卡 FAT 分区根目录并命名为
